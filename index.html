@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reveree — Find Extraordinary Talent. Launch Your Next Project.</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content">
+      <span class="eyebrow">● Freelance Marketplace</span>
+      <h1>Find Extraordinary Talent.<br>Launch Your <span class="accent">Next Project.</span></h1>
+      <p class="lede">Connect with skilled freelancers, ready to make your goals into a reality — for virtual sessions, in-person work, and everything in between.</p>
+
+      <div class="search-wrap">
+        <form class="search-form" role="search" autocomplete="off">
+          <input type="search" name="q" placeholder="What service are you looking for?" aria-label="Search for a service" />
+          <button type="submit" class="search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+        </form>
+        <div class="search-suggestions"></div>
+      </div>
+
+      <div class="popular-row">
+        <span class="label">Popular:</span>
+        <a href="service.html?cat=coding-development">Web Development</a>
+        <a href="service.html?cat=design-branding">Graphic Design</a>
+        <a href="service.html?cat=photography-video">Video Editing</a>
+        <a href="service.html?cat=creative-writing">Content Writing</a>
+        <a href="service.html?cat=design-branding#Social%20Media%20Graphics">SEO</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="container stats-grid">
+      <div>
+        <div class="stat-num c-teal">42,000+</div>
+        <div class="stat-label">Freelancers Available</div>
+      </div>
+      <div>
+        <div class="stat-num c-coral">120,000+</div>
+        <div class="stat-label">Projects Completed</div>
+      </div>
+      <div>
+        <div class="stat-num c-purple">98%</div>
+        <div class="stat-label">Client Satisfaction</div>
+      </div>
+      <div>
+        <div class="stat-num c-pink">180+</div>
+        <div class="stat-label">Service Categories</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Service tiles -->
+  <section class="services-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Explore top categories</h2>
+        <a href="services.html" class="view-all">View all services →</a>
+      </div>
+      <div class="service-grid" id="home-service-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Client stories -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color: var(--teal-dark);">Client Stories</span>
+          <h2>What our clients say</h2>
+        </div>
+        <div class="rating-callout">
+          <span class="stars">★★★★★</span>
+          <span>4.9 / 5 from 8,400+ reviews</span>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <div class="review-card">
+          <div class="quote-mark">"</div>
+          <p class="review-text">I found an incredible web developer through Reveree in less than 24 hours. The quality of talent here is unmatched — my app launched on time and under budget.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-person">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=120&auto=format&fit=crop" alt="Sarah Mitchell" />
+            <div>
+              <div class="name">Sarah Mitchell</div>
+              <div class="role">Startup Founder, NovaByte</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="quote-mark">"</div>
+          <p class="review-text">Our rebrand was a huge undertaking. The designer we hired via Reveree delivered stunning work and communicated perfectly throughout. Will 100% use again.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-person">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=120&auto=format&fit=crop" alt="David Okonkwo" />
+            <div>
+              <div class="name">David Okonkwo</div>
+              <div class="role">Marketing Director, Lumio</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="quote-mark">"</div>
+          <p class="review-text">Posting a request took two minutes. Within a day I had five proposals from qualified freelancers. The whole process felt effortless compared to other platforms.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-person">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?q=80&w=120&auto=format&fit=crop" alt="Priya Nair" />
+            <div>
+              <div class="name">Priya Nair</div>
+              <div class="role">Product Manager, StackCo</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="review-card">
+          <div class="quote-mark">"</div>
+          <p class="review-text">I've hired four different creators on Reveree — a photographer, a copywriter, an SEO specialist, and a video editor. Every single one exceeded expectations.</p>
+          <div class="review-stars">★★★★★</div>
+          <div class="review-person">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=120&auto=format&fit=crop" alt="James Harrington" />
+            <div>
+              <div class="name">James Harrington</div>
+              <div class="role">E-commerce Owner, CraftCo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="values-section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" style="color: var(--teal-dark);">What We Stand For</span>
+          <h2>Our values</h2>
+        </div>
+        <p style="max-width: 360px; color: var(--gray-text);">These are the principles that guide every decision we make at Reveree.</p>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon icon-teal">🛡️</div>
+          <h3>Trust & Safety</h3>
+          <p>Every creator on Reveree is verified and reviewed. We protect both sides of every transaction with secure payments and dispute resolution.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-coral">⚡</div>
+          <h3>Speed & Simplicity</h3>
+          <p>Post a request in minutes, receive proposals within hours. We strip away the friction so you can focus on what matters — great work.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-purple">👥</div>
+          <h3>Community First</h3>
+          <p>Reveree is built around the people who use it. Freelancers and clients shape our platform through feedback, forums, and direct collaboration.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-pink">💗</div>
+          <h3>Fair for Everyone</h3>
+          <p>Transparent fees, no hidden charges. Creators keep the majority of what they earn and clients get honest, upfront pricing every time.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-yellow">⭐</div>
+          <h3>Quality Over Quantity</h3>
+          <p>We don't just list anyone. Our creators are vetted for skill and professionalism so you always get access to genuinely excellent talent.</p>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-green">🌐</div>
+          <h3>Global Reach</h3>
+          <p>Work with talent from across the world. Reveree connects you to creators in 90+ countries, bringing diverse skills and fresh perspectives.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured creators -->
+  <section class="creators-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Featured Creators</h2>
+        <a href="creators.html" class="view-all">View all →</a>
+      </div>
+      <div class="creators-grid" id="home-creators-grid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render top categories
+    const grid = document.getElementById("home-service-grid");
+    grid.innerHTML = REVEREE_CATEGORIES.map(cat => `
+      <a href="service.html?cat=${cat.slug}" class="service-card">
+        <div class="service-emoji">${cat.emoji}</div>
+        <h3>${cat.name}</h3>
+        <p>${cat.tagline}</p>
+      </a>
+    `).join("");
+
+    // Render featured creators (first 4)
+    const creatorsGrid = document.getElementById("home-creators-grid");
+    creatorsGrid.innerHTML = REVEREE_CREATORS.slice(0, 4).map(c => `
+      <div class="creator-card">
+        <a href="creator.html?id=${c.id}" class="creator-photo">
+          <span class="creator-badge ${c.badgeClass}">${c.badge}</span>
+          <img src="${c.photo}" alt="${c.name}" />
+        </a>
+        <div class="creator-info">
+          <div class="creator-name-row">
+            <h3><a href="creator.html?id=${c.id}">${c.name}</a></h3>
+            <span class="creator-rate">$${c.rate}/hr</span>
+          </div>
+          <div class="creator-role">${c.role}</div>
+          <div class="creator-rating">★★★★★ <span class="num">${c.rating}</span></div>
+          <div class="tag-row">
+            ${c.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
+          </div>
+          <div class="creator-actions">
+            <a href="post-request.html?creator=${c.id}" class="btn btn-primary">Request Quote</a>
+            <a href="creator.html?id=${c.id}" class="btn btn-outline">View Profile</a>
+          </div>
+        </div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Services — Reveree</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">● Explore Services</span>
+      <h1 id="page-title">Every kind of skill, all in one place</h1>
+      <p id="page-sub">From coding to coaching, browse 180+ categories and find the right creator for your project — virtual or in person.</p>
+
+      <div class="search-wrap" style="margin-top: 28px; max-width: 540px;">
+        <form class="search-form" role="search" autocomplete="off" style="box-shadow: 0 8px 24px rgba(26,31,54,0.08); border: 1px solid var(--gray-light);">
+          <input type="search" name="q" placeholder="Search categories, skills, or creators..." aria-label="Search services" />
+          <button type="submit" class="search-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          </button>
+        </form>
+        <div class="search-suggestions"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div id="search-results-wrap" style="display:none;">
+        <div class="results-bar">
+          <span class="count" id="results-count"></span>
+        </div>
+        <div id="search-results-list" class="subcategory-grid"></div>
+        <div id="no-results" class="empty-state" style="display:none;">
+          <h3>No results found</h3>
+          <p>Try a different search term, or browse all categories below.</p>
+          <div style="margin-top:20px;">
+            <a href="services.html" class="btn btn-outline">Browse all categories</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="all-categories-wrap">
+        <div class="section-head">
+          <h2>All categories</h2>
+        </div>
+        <div class="service-grid" id="all-services-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Can't find what you're looking for?</h2>
+        <p>Post a request describing your project and let qualified creators come to you.</p>
+        <div class="cta-actions">
+          <a href="post-request.html" class="btn btn-primary">Post a Request</a>
+          <a href="how-it-works.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: var(--white);">How it works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Render all categories
+    const allGrid = document.getElementById("all-services-grid");
+    allGrid.innerHTML = REVEREE_CATEGORIES.map(cat => `
+      <a href="service.html?cat=${cat.slug}" class="service-card">
+        <div class="service-emoji">${cat.emoji}</div>
+        <h3>${cat.name}</h3>
+        <p>${cat.tagline}</p>
+      </a>
+    `).join("");
+
+    // Handle ?q= search results
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get("q");
+
+    if (q && q.trim().length > 0) {
+      document.getElementById("page-title").textContent = `Results for "${q}"`;
+      document.getElementById("page-sub").textContent = "Browse matching categories, skills, and creators.";
+      document.querySelector(".search-form input").value = q;
+
+      const query = q.trim().toLowerCase();
+      const matches = REVEREE_SEARCH_INDEX.filter(item => item.label.toLowerCase().includes(query));
+
+      document.getElementById("search-results-wrap").style.display = "block";
+      document.getElementById("all-categories-wrap").style.display = matches.length ? "none" : "block";
+
+      document.getElementById("results-count").textContent = `${matches.length} result${matches.length === 1 ? "" : "s"} found`;
+
+      if (matches.length === 0) {
+        document.getElementById("no-results").style.display = "block";
+      } else {
+        document.getElementById("search-results-list").innerHTML = matches.map(item => `
+          <a href="${item.url}" class="subcategory-pill" style="text-align:left; display:flex; align-items:center; gap:10px;">
+            <span style="font-size:20px;">${item.emoji}</span>
+            <span>
+              <div>${item.label}</div>
+              <div style="font-size:12px; color: var(--gray-text); font-weight: 500; margin-top:2px;">${item.type}</div>
+            </span>
+          </a>
+        `).join("");
+      }
+    }
+  </script>
+</body>
+</html>

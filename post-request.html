@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Post a Request — Reveree</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">● Post a Request</span>
+      <h1>Tell us what you need</h1>
+      <p>Fill out a few details and we'll match you with creators ready to help — most clients receive their first proposal within hours.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="form-card" style="max-width: 680px;">
+        <h1 id="form-title">Project details</h1>
+        <p class="sub" id="form-sub">The more detail you give, the better creators can respond with accurate quotes.</p>
+
+        <form id="request-form">
+          <div class="form-group">
+            <label for="title">Project title</label>
+            <input type="text" id="title" required placeholder="e.g. Build a portfolio website" />
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" required>
+              <option value="">Select a category</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="format">Format</label>
+            <select id="format" required>
+              <option value="">How would you like to work?</option>
+              <option value="virtual">Virtual / Remote</option>
+              <option value="in-person">In-person</option>
+              <option value="either">Either is fine</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="budget">Budget (USD)</label>
+            <input type="number" id="budget" min="0" placeholder="e.g. 500" />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Project description</label>
+            <textarea id="description" required placeholder="Describe what you need, your timeline, and any specific requirements..."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your email</label>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Post Request</button>
+        </form>
+
+        <div class="form-foot">
+          By posting, you agree to Reveree's <a href="how-it-works.html#trust">Trust & Safety</a> guidelines.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    // Populate categories
+    const catSelect = document.getElementById("category");
+    REVEREE_CATEGORIES.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat.slug;
+      opt.textContent = `${cat.emoji} ${cat.name}`;
+      catSelect.appendChild(opt);
+    });
+
+    // Pre-fill based on query params
+    const params = new URLSearchParams(window.location.search);
+    const catParam = params.get("cat");
+    const creatorId = params.get("creator");
+
+    if (catParam) {
+      catSelect.value = catParam;
+    }
+
+    if (creatorId) {
+      const creator = REVEREE_CREATORS.find(c => c.id === creatorId);
+      if (creator) {
+        document.getElementById("form-title").textContent = `Request a quote from ${creator.name}`;
+        document.getElementById("form-sub").textContent = `Your request will be sent directly to ${creator.name} (${creator.role}).`;
+        document.getElementById("title").value = `Project for ${creator.name}`;
+        catSelect.value = creator.category;
+      }
+    }
+
+    document.getElementById("request-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const titleVal = document.getElementById("title").value || "your project";
+      e.target.reset();
+      if (window.reveereToast) window.reveereToast(`Request "${titleVal}" posted! Creators will be in touch soon.`);
+      setTimeout(() => { window.location.href = "index.html"; }, 1400);
+    });
+  </script>
+</body>
+</html>

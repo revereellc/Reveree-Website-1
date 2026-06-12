@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Reveree</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-section" style="padding-top: 64px;">
+    <div class="container">
+      <div class="form-card">
+        <h1 id="form-title">Log in to Reveree</h1>
+        <p class="sub" id="form-sub">Welcome back! Enter your details to access your account.</p>
+
+        <form id="login-form">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="••••••••" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+        </form>
+
+        <div class="form-divider">or</div>
+
+        <div style="display:flex; flex-direction: column; gap: 10px;">
+          <button class="btn btn-outline btn-block" id="google-btn">Continue with Google</button>
+          <button class="btn btn-outline btn-block" id="apple-btn">Continue with Apple</button>
+        </div>
+
+        <div class="form-foot">
+          Don't have an account? <a href="signup.html" id="signup-link">Sign up</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const role = params.get("role");
+
+    if (role === "creator") {
+      document.getElementById("form-title").textContent = "Log in as a creator";
+      document.getElementById("form-sub").textContent = "Access your dashboard, manage requests, and view earnings.";
+      document.getElementById("signup-link").href = "signup.html?role=creator";
+    } else if (role === "client") {
+      document.getElementById("form-title").textContent = "Log in as a client";
+      document.getElementById("form-sub").textContent = "Access your account to manage requests and hires.";
+      document.getElementById("signup-link").href = "signup.html?role=client";
+    }
+
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (window.reveereToast) window.reveereToast("Logged in! (Demo only — no account was created.)");
+      setTimeout(() => { window.location.href = "index.html"; }, 1200);
+    });
+
+    ["google-btn", "apple-btn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        if (window.reveereToast) window.reveereToast("This is a demo — social login isn't connected yet.");
+      });
+    });
+  </script>
+</body>
+</html>

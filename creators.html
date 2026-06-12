@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Creators — Reveree</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">● Browse Creators</span>
+      <h1>Meet the people behind the work</h1>
+      <p>Filter by category to find vetted creators with the skills, rates, and ratings that fit your project.</p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="filter-row" id="filter-row"></div>
+
+      <div class="results-bar">
+        <span class="count" id="creator-count"></span>
+        <select class="sort-select" id="sort-select">
+          <option value="rating">Sort: Highest rated</option>
+          <option value="price-low">Sort: Price (low to high)</option>
+          <option value="price-high">Sort: Price (high to low)</option>
+        </select>
+      </div>
+
+      <div class="creators-grid" id="creator-grid"></div>
+      <div class="empty-state" id="empty-creators" style="display:none;">
+        <h3>No creators match this filter</h3>
+        <p>Try a different category, or post a request and we'll find someone for you.</p>
+        <div style="margin-top:20px;">
+          <a href="post-request.html" class="btn btn-primary">Post a Request</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let activeCat = params.get("cat") || "all";
+
+    // Filter pills
+    const filterRow = document.getElementById("filter-row");
+    const allCats = [{ slug: "all", name: "All Categories", emoji: "✨" }, ...REVEREE_CATEGORIES];
+    filterRow.innerHTML = allCats.map(c => `
+      <button class="filter-pill ${c.slug === activeCat ? "active" : ""}" data-slug="${c.slug}">${c.emoji} ${c.name}</button>
+    `).join("");
+
+    filterRow.querySelectorAll(".filter-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        filterRow.querySelectorAll(".filter-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeCat = pill.dataset.slug;
+        render(document.getElementById("sort-select").value);
+      });
+    });
+
+    function render(sortBy) {
+      let list = activeCat === "all" ? [...REVEREE_CREATORS] : REVEREE_CREATORS.filter(c => c.category === activeCat);
+
+      if (sortBy === "price-low") list = [...list].sort((a, b) => a.rate - b.rate);
+      else if (sortBy === "price-high") list = [...list].sort((a, b) => b.rate - a.rate);
+      else list = [...list].sort((a, b) => b.rating - a.rating);
+
+      const grid = document.getElementById("creator-grid");
+      const empty = document.getElementById("empty-creators");
+      document.getElementById("creator-count").textContent = `${list.length} creator${list.length === 1 ? "" : "s"} found`;
+
+      if (list.length === 0) {
+        grid.style.display = "none";
+        empty.style.display = "block";
+        return;
+      }
+      grid.style.display = "grid";
+      empty.style.display = "none";
+
+      grid.innerHTML = list.map(c => `
+        <div class="creator-card">
+          <a href="creator.html?id=${c.id}" class="creator-photo">
+            <span class="creator-badge ${c.badgeClass}">${c.badge}</span>
+            <img src="${c.photo}" alt="${c.name}" />
+          </a>
+          <div class="creator-info">
+            <div class="creator-name-row">
+              <h3><a href="creator.html?id=${c.id}">${c.name}</a></h3>
+              <span class="creator-rate">$${c.rate}/hr</span>
+            </div>
+            <div class="creator-role">${c.role}</div>
+            <div class="creator-rating">★★★★★ <span class="num">${c.rating}</span></div>
+            <div class="tag-row">
+              ${c.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
+            </div>
+            <div class="creator-actions">
+              <a href="post-request.html?creator=${c.id}" class="btn btn-primary">Request Quote</a>
+              <a href="creator.html?id=${c.id}" class="btn btn-outline">View Profile</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    render("rating");
+    document.getElementById("sort-select").addEventListener("change", (e) => render(e.target.value));
+  </script>
+</body>
+</html>

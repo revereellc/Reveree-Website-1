@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title-tag">Service — Reveree</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html">Home</a> / <a href="services.html">Services</a> / <span id="crumb-current"></span></div>
+      <div class="service-icon-lg" id="cat-icon"></div>
+      <h1 id="cat-name"></h1>
+      <p id="cat-description"></p>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Browse by specialty</h2>
+      </div>
+      <div class="subcategory-grid" id="subcategory-grid"></div>
+    </div>
+  </section>
+
+  <section class="page-section alt">
+    <div class="container">
+      <div class="results-bar">
+        <div>
+          <h2 style="margin-bottom: 6px;">Available creators</h2>
+          <span class="count" id="creator-count"></span>
+        </div>
+        <select class="sort-select" id="sort-select">
+          <option value="rating">Sort: Highest rated</option>
+          <option value="price-low">Sort: Price (low to high)</option>
+          <option value="price-high">Sort: Price (high to low)</option>
+        </select>
+      </div>
+      <div class="creators-grid" id="creator-grid"></div>
+      <div class="empty-state" id="empty-creators" style="display:none;">
+        <h3>No creators in this category yet</h3>
+        <p>Be the first to post a request and we'll match you when one becomes available.</p>
+        <div style="margin-top:20px;">
+          <a href="post-request.html" class="btn btn-primary">Post a Request</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2>Ready to get started?</h2>
+        <p>Post a request and let creators in this category send you proposals.</p>
+        <div class="cta-actions">
+          <a href="post-request.html" class="btn btn-primary" id="cta-post-link">Post a Request</a>
+          <a href="services.html" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: var(--white);">Browse other categories</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const slug = params.get("cat") || "personal-training";
+    const category = REVEREE_CATEGORIES.find(c => c.slug === slug) || REVEREE_CATEGORIES[0];
+
+    document.getElementById("page-title-tag").textContent = `${category.name} — Reveree`;
+    document.getElementById("crumb-current").textContent = category.name;
+    document.getElementById("cat-icon").textContent = category.emoji;
+    document.getElementById("cat-name").textContent = category.name;
+    document.getElementById("cat-description").textContent = category.description;
+    document.getElementById("cta-post-link").href = `post-request.html?cat=${category.slug}`;
+
+    // Subcategory pills
+    document.getElementById("subcategory-grid").innerHTML = category.subcategories.map(sub => `
+      <a href="services.html?q=${encodeURIComponent(sub)}" class="subcategory-pill" id="sub-${encodeURIComponent(sub)}">${sub}</a>
+    `).join("");
+
+    // Highlight if arrived via hash
+    if (window.location.hash) {
+      const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+      if (target) {
+        target.style.borderColor = "var(--teal)";
+        target.style.background = "rgba(43,196,184,0.08)";
+        target.style.color = "var(--teal-dark)";
+      }
+    }
+
+    // Creators in this category
+    function renderCreators(sortBy) {
+      let list = REVEREE_CREATORS.filter(c => c.category === category.slug);
+
+      if (sortBy === "price-low") list = [...list].sort((a, b) => a.rate - b.rate);
+      else if (sortBy === "price-high") list = [...list].sort((a, b) => b.rate - a.rate);
+      else list = [...list].sort((a, b) => b.rating - a.rating);
+
+      const grid = document.getElementById("creator-grid");
+      const empty = document.getElementById("empty-creators");
+      document.getElementById("creator-count").textContent = `${list.length} creator${list.length === 1 ? "" : "s"} available`;
+
+      if (list.length === 0) {
+        grid.style.display = "none";
+        empty.style.display = "block";
+        return;
+      }
+      grid.style.display = "grid";
+      empty.style.display = "none";
+
+      grid.innerHTML = list.map(c => `
+        <div class="creator-card">
+          <a href="creator.html?id=${c.id}" class="creator-photo">
+            <span class="creator-badge ${c.badgeClass}">${c.badge}</span>
+            <img src="${c.photo}" alt="${c.name}" />
+          </a>
+          <div class="creator-info">
+            <div class="creator-name-row">
+              <h3><a href="creator.html?id=${c.id}">${c.name}</a></h3>
+              <span class="creator-rate">$${c.rate}/hr</span>
+            </div>
+            <div class="creator-role">${c.role}</div>
+            <div class="creator-rating">★★★★★ <span class="num">${c.rating}</span></div>
+            <div class="tag-row">
+              ${c.tags.map(t => `<span class="tag-pill">${t}</span>`).join("")}
+            </div>
+            <div class="creator-actions">
+              <a href="post-request.html?creator=${c.id}" class="btn btn-primary">Request Quote</a>
+              <a href="creator.html?id=${c.id}" class="btn btn-outline">View Profile</a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderCreators("rating");
+    document.getElementById("sort-select").addEventListener("change", (e) => renderCreators(e.target.value));
+  </script>
+</body>
+</html>

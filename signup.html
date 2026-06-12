@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Reveree</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="site-header"></div>
+
+  <section class="page-section" style="padding-top: 64px;">
+    <div class="container">
+      <div class="form-card">
+        <h1 id="form-title">Create your account</h1>
+        <p class="sub" id="form-sub">Join Reveree to hire creators or offer your own services.</p>
+
+        <div class="filter-row" style="margin-bottom: 24px;">
+          <button class="filter-pill" data-role="client" id="client-pill">I'm a client</button>
+          <button class="filter-pill" data-role="creator" id="creator-pill">I'm a creator</button>
+        </div>
+
+        <form id="signup-form">
+          <div class="form-group">
+            <label for="name">Full name</label>
+            <input type="text" id="name" required placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" required placeholder="Create a password" />
+          </div>
+          <div class="form-group" id="category-group" style="display:none;">
+            <label for="category">Primary category</label>
+            <select id="category">
+              <option value="">Select a category</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="submit-btn">Create Account</button>
+        </form>
+
+        <div class="form-divider">or</div>
+
+        <div style="display:flex; flex-direction: column; gap: 10px;">
+          <button class="btn btn-outline btn-block" id="google-btn">Continue with Google</button>
+          <button class="btn btn-outline btn-block" id="apple-btn">Continue with Apple</button>
+        </div>
+
+        <div class="form-foot">
+          Already have an account? <a href="login.html" id="login-link">Log in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/partials.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let role = params.get("role") === "creator" ? "creator" : "client";
+
+    const catSelect = document.getElementById("category");
+    REVEREE_CATEGORIES.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat.slug;
+      opt.textContent = `${cat.emoji} ${cat.name}`;
+      catSelect.appendChild(opt);
+    });
+
+    function applyRole() {
+      const clientPill = document.getElementById("client-pill");
+      const creatorPill = document.getElementById("creator-pill");
+      const categoryGroup = document.getElementById("category-group");
+      const submitBtn = document.getElementById("submit-btn");
+      const loginLink = document.getElementById("login-link");
+
+      clientPill.classList.toggle("active", role === "client");
+      creatorPill.classList.toggle("active", role === "creator");
+
+      if (role === "creator") {
+        document.getElementById("form-title").textContent = "Become a creator";
+        document.getElementById("form-sub").textContent = "Set up your profile and start receiving requests from clients.";
+        categoryGroup.style.display = "block";
+        catSelect.required = true;
+        submitBtn.textContent = "Create Creator Account";
+        loginLink.href = "login.html?role=creator";
+      } else {
+        document.getElementById("form-title").textContent = "Create your account";
+        document.getElementById("form-sub").textContent = "Join Reveree to hire creators for any project.";
+        categoryGroup.style.display = "none";
+        catSelect.required = false;
+        submitBtn.textContent = "Create Account";
+        loginLink.href = "login.html?role=client";
+      }
+    }
+
+    document.getElementById("client-pill").addEventListener("click", () => { role = "client"; applyRole(); });
+    document.getElementById("creator-pill").addEventListener("click", () => { role = "creator"; applyRole(); });
+
+    applyRole();
+
+    document.getElementById("signup-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (window.reveereToast) window.reveereToast("Account created! (Demo only — nothing was saved.)");
+      setTimeout(() => { window.location.href = "index.html"; }, 1200);
+    });
+
+    ["google-btn", "apple-btn"].forEach(id => {
+      document.getElementById(id).addEventListener("click", () => {
+        if (window.reveereToast) window.reveereToast("This is a demo — social signup isn't connected yet.");
+      });
+    });
+  </script>
+</body>
+</html>
