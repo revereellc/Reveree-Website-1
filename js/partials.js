@@ -2,11 +2,12 @@
    Reveree — Header & Footer Partials
    ============================================ */
 
-const REVEREE_HEADER = `
+function getReveereHeader() {
+return `
 <header class="site-header">
   <div class="container nav-bar">
     <a href="index.html" class="logo">
-      <span class="logo-mark">📍</span>
+      <span class="logo-mark">${REVEREE_ICONS["location-pin"]}</span>
       Reveree
     </a>
 
@@ -16,12 +17,12 @@ const REVEREE_HEADER = `
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="dropdown">
-          <a href="service.html?cat=personal-training">🏋️ Remote Personal Training<small>Train from anywhere</small></a>
-          <a href="service.html?cat=creative-writing">✍️ Creative Writing<small>Learn creative writing</small></a>
-          <a href="service.html?cat=language-tutors">💬 Language Tutors<small>Hindi, Japanese & more</small></a>
-          <a href="service.html?cat=coding-development">💻 Coding & Development<small>Build, deploy, learn & ship</small></a>
-          <a href="service.html?cat=design-branding">🎨 Design & Branding<small>Logos, UI, visual identity</small></a>
-          <a href="service.html?cat=photography-video">📸 Photography & Video<small>Shoot, edit, produce</small></a>
+          <a href="service.html?cat=personal-training">${reveereIcon("dumbbell","sm")}<span class="dropdown-text">Remote Personal Training<small>Train from anywhere</small></span></a>
+          <a href="service.html?cat=creative-writing">${reveereIcon("pen","sm")}<span class="dropdown-text">Creative Writing<small>Learn creative writing</small></span></a>
+          <a href="service.html?cat=language-tutors">${reveereIcon("chat","sm")}<span class="dropdown-text">Language Tutors<small>Hindi, Japanese & more</small></span></a>
+          <a href="service.html?cat=coding-development">${reveereIcon("code","sm")}<span class="dropdown-text">Coding & Development<small>Build, deploy, learn & ship</small></span></a>
+          <a href="service.html?cat=design-branding">${reveereIcon("palette","sm")}<span class="dropdown-text">Design & Branding<small>Logos, UI, visual identity</small></span></a>
+          <a href="service.html?cat=photography-video">${reveereIcon("camera","sm")}<span class="dropdown-text">Photography & Video<small>Shoot, edit, produce</small></span></a>
           <div class="dropdown-divider"></div>
           <a href="services.html">View all categories →</a>
         </div>
@@ -79,12 +80,12 @@ const REVEREE_HEADER = `
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="dropdown">
-          <a href="service.html?cat=personal-training">🏋️ Remote Personal Training</a>
-          <a href="service.html?cat=creative-writing">✍️ Creative Writing</a>
-          <a href="service.html?cat=language-tutors">💬 Language Tutors</a>
-          <a href="service.html?cat=coding-development">💻 Coding & Development</a>
-          <a href="service.html?cat=design-branding">🎨 Design & Branding</a>
-          <a href="service.html?cat=photography-video">📸 Photography & Video</a>
+          <a href="service.html?cat=personal-training">${reveereIcon("dumbbell","sm")}<span class="dropdown-text">Remote Personal Training</span></a>
+          <a href="service.html?cat=creative-writing">${reveereIcon("pen","sm")}<span class="dropdown-text">Creative Writing</span></a>
+          <a href="service.html?cat=language-tutors">${reveereIcon("chat","sm")}<span class="dropdown-text">Language Tutors</span></a>
+          <a href="service.html?cat=coding-development">${reveereIcon("code","sm")}<span class="dropdown-text">Coding & Development</span></a>
+          <a href="service.html?cat=design-branding">${reveereIcon("palette","sm")}<span class="dropdown-text">Design & Branding</span></a>
+          <a href="service.html?cat=photography-video">${reveereIcon("camera","sm")}<span class="dropdown-text">Photography & Video</span></a>
           <a href="services.html">View all categories →</a>
         </div>
       </div>
@@ -124,13 +125,15 @@ const REVEREE_HEADER = `
   </div>
 </header>
 `;
+}
 
-const REVEREE_FOOTER = `
+function getReveereFooter() {
+return `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="index.html" class="footer-logo">📍 Reveree</a>
+        <a href="index.html" class="footer-logo">${REVEREE_ICONS["location-pin"]} Reveree</a>
         <p>The freelance marketplace connecting clients with skilled creators worldwide — for virtual sessions, in-person work, and everything in between.</p>
       </div>
       <div>
@@ -166,17 +169,18 @@ const REVEREE_FOOTER = `
     </div>
     <div class="footer-bottom">
       <span>© 2026 Reveree LLC. All rights reserved.</span>
-      <span>Made for freelancers & clients everywhere 🌍</span>
+      <span>Designed for freelancers & clients everywhere</span>
     </div>
   </div>
 </footer>
 `;
+}
 
 function injectPartials() {
   const headerSlot = document.getElementById("site-header");
   const footerSlot = document.getElementById("site-footer");
-  if (headerSlot) headerSlot.innerHTML = REVEREE_HEADER;
-  if (footerSlot) footerSlot.innerHTML = REVEREE_FOOTER;
+  if (headerSlot) headerSlot.innerHTML = getReveereHeader();
+  if (footerSlot) footerSlot.innerHTML = getReveereFooter();
 
   // Newsletter handler
   const form = document.getElementById("newsletter-form");

@@ -70,6 +70,7 @@
   <div id="site-footer"></div>
 
   <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/partials.js"></script>
   <script src="js/main.js"></script>
   <script>
@@ -79,7 +80,7 @@
 
     document.getElementById("page-title-tag").textContent = `${category.name} — Reveree`;
     document.getElementById("crumb-current").textContent = category.name;
-    document.getElementById("cat-icon").textContent = category.emoji;
+    document.getElementById("cat-icon").innerHTML = reveereIcon(category.icon, "lg");
     document.getElementById("cat-name").textContent = category.name;
     document.getElementById("cat-description").textContent = category.description;
     document.getElementById("cta-post-link").href = `post-request.html?cat=${category.slug}`;

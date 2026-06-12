@@ -5,7 +5,7 @@
 const REVEREE_CATEGORIES = [
   {
     slug: "personal-training",
-    emoji: "🏋️",
+    icon: "dumbbell",
     name: "Remote Personal Training",
     tagline: "Train from anywhere",
     description: "Work with certified trainers for live virtual sessions, custom workout plans, nutrition coaching, and accountability check-ins — wherever you are in the world.",
@@ -13,7 +13,7 @@ const REVEREE_CATEGORIES = [
   },
   {
     slug: "creative-writing",
-    emoji: "✍️",
+    icon: "pen",
     name: "Creative Writing",
     tagline: "Learn Creative Writing",
     description: "Find ghostwriters, editors, and writing coaches for fiction, poetry, screenwriting, and personal projects — or book one-on-one lessons to sharpen your own craft.",
@@ -21,7 +21,7 @@ const REVEREE_CATEGORIES = [
   },
   {
     slug: "language-tutors",
-    emoji: "💬",
+    icon: "chat",
     name: "Language Tutors",
     tagline: "Learn Hindi, Japanese & More",
     description: "Connect with native-speaking tutors for conversational practice, exam prep, business language training, and immersive lessons in over 40 languages.",
@@ -29,7 +29,7 @@ const REVEREE_CATEGORIES = [
   },
   {
     slug: "coding-development",
-    emoji: "💻",
+    icon: "code",
     name: "Coding & Development",
     tagline: "Build, deploy, learn & ship",
     description: "Hire developers to build your product, get code reviewed, or book 1:1 mentorship sessions covering web, mobile, data, and everything in between.",
@@ -37,7 +37,7 @@ const REVEREE_CATEGORIES = [
   },
   {
     slug: "design-branding",
-    emoji: "🎨",
+    icon: "palette",
     name: "Design & Branding",
     tagline: "Logos, UI, and visual identity",
     description: "From logo design to full brand systems and product UI, work with designers who turn your ideas into a cohesive visual identity clients remember.",
@@ -45,7 +45,7 @@ const REVEREE_CATEGORIES = [
   },
   {
     slug: "photography-video",
-    emoji: "📸",
+    icon: "camera",
     name: "Photography & Video",
     tagline: "Shoot, edit, and produce",
     description: "Book local photographers and videographers for shoots, or hire remote editors for video production, color grading, and post-production work.",
@@ -240,13 +240,13 @@ const REVEREE_CREATORS = [
 function buildSearchIndex() {
   const index = [];
   REVEREE_CATEGORIES.forEach(cat => {
-    index.push({ label: cat.name, emoji: cat.emoji, url: `service.html?cat=${cat.slug}`, type: "Category" });
+    index.push({ label: cat.name, icon: cat.icon, url: `service.html?cat=${cat.slug}`, type: "Category" });
     cat.subcategories.forEach(sub => {
-      index.push({ label: sub, emoji: cat.emoji, url: `service.html?cat=${cat.slug}#${encodeURIComponent(sub)}`, type: cat.name });
+      index.push({ label: sub, icon: cat.icon, url: `service.html?cat=${cat.slug}#${encodeURIComponent(sub)}`, type: cat.name });
     });
   });
   REVEREE_CREATORS.forEach(c => {
-    index.push({ label: `${c.name} — ${c.role}`, emoji: "👤", url: `creator.html?id=${c.id}`, type: "Creator" });
+    index.push({ label: `${c.name} — ${c.role}`, icon: "person", url: `creator.html?id=${c.id}`, type: "Creator" });
   });
   return index;
 }

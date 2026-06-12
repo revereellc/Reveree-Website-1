@@ -14,7 +14,10 @@
 
   <!-- Hero -->
   <section class="hero">
-    <div class="hero-bg"></div>
+    <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?q=80&w=1600&auto=format&fit=crop">
+      <source src="https://cdn.coverr.co/videos/coverr-typing-on-a-laptop-9774/1080p.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
     <div class="container hero-content">
       <span class="eyebrow">● Freelance Marketplace</span>
       <h1>Find Extraordinary Talent.<br>Launch Your <span class="accent">Next Project.</span></h1>
@@ -159,32 +162,32 @@
 
       <div class="values-grid">
         <div class="value-card">
-          <div class="value-icon icon-teal">🛡️</div>
+          <div class="value-icon icon-teal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
           <h3>Trust & Safety</h3>
           <p>Every creator on Reveree is verified and reviewed. We protect both sides of every transaction with secure payments and dispute resolution.</p>
         </div>
         <div class="value-card">
-          <div class="value-icon icon-coral">⚡</div>
+          <div class="value-icon icon-coral"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
           <h3>Speed & Simplicity</h3>
           <p>Post a request in minutes, receive proposals within hours. We strip away the friction so you can focus on what matters — great work.</p>
         </div>
         <div class="value-card">
-          <div class="value-icon icon-purple">👥</div>
+          <div class="value-icon icon-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
           <h3>Community First</h3>
           <p>Reveree is built around the people who use it. Freelancers and clients shape our platform through feedback, forums, and direct collaboration.</p>
         </div>
         <div class="value-card">
-          <div class="value-icon icon-pink">💗</div>
+          <div class="value-icon icon-pink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21l7.78-7.55 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
           <h3>Fair for Everyone</h3>
           <p>Transparent fees, no hidden charges. Creators keep the majority of what they earn and clients get honest, upfront pricing every time.</p>
         </div>
         <div class="value-card">
-          <div class="value-icon icon-yellow">⭐</div>
+          <div class="value-icon icon-yellow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
           <h3>Quality Over Quantity</h3>
           <p>We don't just list anyone. Our creators are vetted for skill and professionalism so you always get access to genuinely excellent talent.</p>
         </div>
         <div class="value-card">
-          <div class="value-icon icon-green">🌐</div>
+          <div class="value-icon icon-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
           <h3>Global Reach</h3>
           <p>Work with talent from across the world. Reveree connects you to creators in 90+ countries, bringing diverse skills and fresh perspectives.</p>
         </div>
@@ -208,6 +211,7 @@
   <div id="site-footer"></div>
 
   <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/partials.js"></script>
   <script src="js/main.js"></script>
   <script>
@@ -215,7 +219,7 @@
     const grid = document.getElementById("home-service-grid");
     grid.innerHTML = REVEREE_CATEGORIES.map(cat => `
       <a href="service.html?cat=${cat.slug}" class="service-card">
-        <div class="service-emoji">${cat.emoji}</div>
+        <div class="service-icon-box">${reveereIcon(cat.icon, "lg")}</div>
         <h3>${cat.name}</h3>
         <p>${cat.tagline}</p>
       </a>

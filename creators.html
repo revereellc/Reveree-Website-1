@@ -47,6 +47,7 @@
   <div id="site-footer"></div>
 
   <script src="js/data.js"></script>
+  <script src="js/icons.js"></script>
   <script src="js/partials.js"></script>
   <script src="js/main.js"></script>
   <script>
@@ -55,9 +56,9 @@
 
     // Filter pills
     const filterRow = document.getElementById("filter-row");
-    const allCats = [{ slug: "all", name: "All Categories", emoji: "✨" }, ...REVEREE_CATEGORIES];
+    const allCats = [{ slug: "all", name: "All Categories", icon: "sparkle" }, ...REVEREE_CATEGORIES];
     filterRow.innerHTML = allCats.map(c => `
-      <button class="filter-pill ${c.slug === activeCat ? "active" : ""}" data-slug="${c.slug}">${c.emoji} ${c.name}</button>
+      <button class="filter-pill ${c.slug === activeCat ? "active" : ""}" data-slug="${c.slug}" style="display:inline-flex; align-items:center; gap:8px;">${reveereIcon(c.icon, "sm")} ${c.name}</button>
     `).join("");
 
     filterRow.querySelectorAll(".filter-pill").forEach(pill => {

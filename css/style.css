@@ -93,14 +93,15 @@ h1, h2, h3, h4 {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  background: var(--teal);
+  background: var(--navy);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--white);
-  font-size: 18px;
   flex-shrink: 0;
 }
+
+.logo-mark svg { width: 18px; height: 18px; }
 
 .nav-links {
   display: flex;
@@ -164,7 +165,9 @@ h1, h2, h3, h4 {
 }
 
 .dropdown a {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   font-size: 14.5px;
@@ -172,6 +175,8 @@ h1, h2, h3, h4 {
   color: var(--navy);
   transition: background 0.15s ease, color 0.15s ease;
 }
+
+.dropdown a > span.dropdown-text { display: flex; flex-direction: column; }
 
 .dropdown a:hover {
   background: var(--cream);
@@ -310,11 +315,18 @@ h1, h2, h3, h4 {
   overflow: hidden;
 }
 
-.hero-bg {
+.hero-video {
   position: absolute;
   inset: 0;
-  background: linear-gradient(120deg, rgba(26,31,54,0.92) 0%, rgba(26,31,54,0.55) 55%, rgba(26,31,54,0.25) 100%),
-              url('https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(26,31,54,0.82) 0%, rgba(26,31,54,0.62) 45%, rgba(26,31,54,0.42) 100%);
 }
 
 .hero-content {
@@ -427,7 +439,7 @@ h1, h2, h3, h4 {
 
 .search-suggestions a:last-child { border-bottom: none; }
 .search-suggestions a:hover, .search-suggestions a.active { background: var(--cream); color: var(--teal-dark); }
-.search-suggestions a .tag-emoji { font-size: 18px; }
+.search-suggestions a .tag-emoji { display: flex; align-items: center; }
 .search-suggestions .no-results { padding: 16px 22px; color: var(--gray-text); font-size: 14px; }
 
 .popular-row {
@@ -544,9 +556,8 @@ h1, h2, h3, h4 {
   border-color: var(--teal);
 }
 
-.service-emoji {
-  font-size: 38px;
-  margin-bottom: 14px;
+.service-icon-box {
+  margin: 0 auto 14px;
 }
 
 .service-card h3 {
@@ -669,6 +680,42 @@ h1, h2, h3, h4 {
   font-size: 22px;
   margin-bottom: 16px;
 }
+
+.value-icon svg { width: 22px; height: 22px; }
+
+/* ============================================
+   Icon boxes (replace emoji)
+   ============================================ */
+
+.icon-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--cream-warm);
+  color: var(--navy);
+  flex-shrink: 0;
+}
+
+.icon-box svg {
+  width: 55%;
+  height: 55%;
+}
+
+.icon-sm { width: 32px; height: 32px; border-radius: 8px; }
+.icon-md { width: 48px; height: 48px; border-radius: 12px; }
+.icon-lg { width: 72px; height: 72px; border-radius: 16px; }
+
+/* Color variants for icon boxes */
+.icon-box.icon-teal-bg { background: rgba(43,196,184,0.14); color: var(--teal-dark); }
+.icon-box.icon-coral-bg { background: rgba(255,122,89,0.14); color: var(--coral); }
+.icon-box.icon-purple-bg { background: rgba(155,138,251,0.14); color: var(--purple); }
+.icon-box.icon-pink-bg { background: rgba(244,114,182,0.14); color: var(--pink); }
+.icon-box.icon-yellow-bg { background: rgba(251,191,36,0.18); color: #B45309; }
+.icon-box.icon-green-bg { background: rgba(52,211,153,0.16); color: #047857; }
+
+.dropdown .icon-box { width: 36px; height: 36px; border-radius: 9px; background: var(--cream-warm); color: var(--teal-dark); }
+.dropdown .icon-box svg { width: 18px; height: 18px; }
 
 .value-card h3 { font-size: 18px; margin-bottom: 8px; }
 .value-card p { color: var(--gray-text); font-size: 14.5px; }
@@ -914,6 +961,16 @@ h1, h2, h3, h4 {
   transition: all 0.15s ease;
 }
 
+.filter-pill .icon-box {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  background: transparent !important;
+  color: inherit;
+}
+
+.filter-pill .icon-box svg { width: 16px; height: 16px; }
+
 .filter-pill.active, .filter-pill:hover {
   border-color: var(--teal);
   color: var(--teal-dark);
@@ -1105,15 +1162,11 @@ h1, h2, h3, h4 {
 
 /* Service icon block (used in service detail header) */
 .service-icon-lg {
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
-  background: var(--white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 36px;
   margin-bottom: 20px;
+}
+
+.service-icon-lg .icon-box {
+  background: var(--white);
   box-shadow: 0 8px 20px rgba(26,31,54,0.08);
 }
 

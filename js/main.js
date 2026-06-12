@@ -151,7 +151,7 @@ function renderSuggestions(box, matches, query) {
   }
   box.innerHTML = matches.map(item => `
     <a href="${item.url}">
-      <span class="tag-emoji">${item.emoji}</span>
+      <span class="tag-emoji">${reveereIcon(item.icon, "sm")}</span>
       <span>${highlightMatch(item.label, query)}</span>
     </a>
   `).join("");
